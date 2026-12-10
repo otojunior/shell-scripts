@@ -18,7 +18,7 @@ find $HOME/.local/opt -type f -name '*.log' -delete
 echo "[INFO] Criando backup..."
 tar \
     --create \
-    --zstd \
+    --use-compress-program="zstd --ultra -22 -T0" \
     --file="$BACKUP_FILE" \
     --preserve-permissions \
     --acls \
