@@ -13,7 +13,7 @@ sudo tar \
     --xattrs \
     --xattrs-include="*" \
     --numeric-owner \
-    --use-compress-program="zstd -19 -T0" \
+    --use-compress-program="zstd --ultra -22 -T0" \
     --file="$BACKUP_FILE" \
     -C / \
     timeshift
