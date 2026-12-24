@@ -27,7 +27,8 @@ tar \
     -C "$HOME" \
     .local/scripts \
     .local/opt \
-    .local/share/applications/*.desktop \
+    .local/share/applications \
+    .local/share/DBeaverData/workspace6 \
     serpro \
     projetos
 
