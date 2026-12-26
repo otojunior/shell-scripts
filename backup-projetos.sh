@@ -24,7 +24,6 @@ tar \
   --acls \
   --xattrs \
   --sparse \
-  --exclude="serpro/.webapps" \
   -C "$HOME" \
   .local/scripts \
   .local/opt \
