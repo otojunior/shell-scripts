@@ -17,20 +17,21 @@ find $HOME/.local/opt -type f -name '*.log' -delete
 
 echo "[INFO] Criando backup..."
 tar \
-    --create \
-    --use-compress-program="zstd --ultra -22 -T0" \
-    --file="$BACKUP_FILE" \
-    --preserve-permissions \
-    --acls \
-    --xattrs \
-    --sparse \
-    -C "$HOME" \
-    .local/scripts \
-    .local/opt \
-    .local/share/applications \
-    .local/share/DBeaverData/workspace6 \
-    serpro \
-    projetos
+  --create \
+  --use-compress-program="zstd --ultra $1 -T0" \
+  --file="$BACKUP_FILE" \
+  --preserve-permissions \
+  --acls \
+  --xattrs \
+  --sparse \
+  --exclude="serpro/.webapps" \
+  -C "$HOME" \
+  .local/scripts \
+  .local/opt \
+  .local/share/applications \
+  .local/share/DBeaverData/workspace6 \
+  serpro \
+  projetos
 
 echo "[INFO] Verificando integridade..."
 zstd -t "$BACKUP_FILE"
